@@ -1,0 +1,541 @@
+
+<div class="product-management">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h2>Product Management</h2>
+      <p>Manage your store products</p>
+    </div>
+
+    <a routerLink="/admin/dashboard" class="dashboard-button">
+      Back to Dashboard
+    </a>
+  </div>
+
+  <!-- ERROR MESSAGE -->
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+
+    <div class="search-box">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        name="searchTerm"
+        placeholder="Search products..."
+        (keyup.enter)="searchProducts()">
+
+      <button type="button" (click)="searchProducts()">
+        Search
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="add-product-button"
+      (click)="openAddForm()">
+      + Add Product
+    </button>
+
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-message" *ngIf="loading">
+    Loading products...
+  </div>
+
+  <!-- PRODUCT TABLE -->
+  <div class="table-container" *ngIf="!loading">
+
+    <table class="product-table">
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Image</th>
+          <th>Product Name</th>
+          <th>Subcategory</th>
+          <th>Brands</th>
+          <th>Price</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let product of products">
+
+          <td>{{ product.id }}</td>
+
+          <!-- IMAGE / BRAND MANAGEMENT -->
+          <td>
+
+            <ng-container
+              *ngIf="product.brands?.[0] as firstBrand; else noBrand">
+
+              <!-- BRAND HAS IMAGE -->
+              <div
+                *ngIf="firstBrand.images?.[0]?.url; else noImage"
+                class="image-management">
+
+                <img
+                  [src]="firstBrand.images[0].url"
+                  [alt]="product.name"
+                  class="product-thumbnail">
+
+                <label class="replace-image-button">
+                  Replace Image
+
+                  <input
+                    type="file"
+                    accept="image/*"
+                    hidden
+                    (change)="onReplaceImageSelected(
+                      $event,
+                      firstBrand.id,
+                      firstBrand.images[0].id
+                    )">
+                </label>
+
+              </div>
+
+              <!-- BRAND HAS NO IMAGE -->
+              <ng-template #noImage>
+
+                <div class="image-management">
+
+                  <div class="no-product-image">
+                    No Image
+                  </div>
+
+                  <label class="add-image-button">
+                    + Add Image
+
+                    <input
+                      type="file"
+                      accept="image/*"
+                      hidden
+                      (change)="onAddProductImageSelected(
+                        $event,
+                        firstBrand.id
+                      )">
+                  </label>
+
+                </div>
+
+              </ng-template>
+
+            </ng-container>
+
+            <!-- PRODUCT HAS NO BRAND -->
+            <ng-template #noBrand>
+
+              <div class="image-management">
+
+                <div class="no-product-image">
+                  No Brand
+                </div>
+
+                <button
+                  type="button"
+                  class="add-brand-button"
+                  (click)="openAddBrandForm(product)">
+                  + Add Brand
+                </button>
+
+              </div>
+
+            </ng-template>
+
+          </td>
+
+          <!-- PRODUCT NAME -->
+          <td>{{ product.name }}</td>
+
+          <!-- SUBCATEGORY -->
+          <td>{{ product.subCategory?.name || '-' }}</td>
+
+          <!-- BRANDS -->
+          <td>
+            <ng-container *ngIf="product.brands?.length; else noBrands">
+              <span
+                class="brand-name"
+                *ngFor="let brand of product.brands">
+                {{ brand.name }}
+              </span>
+            </ng-container>
+
+            <ng-template #noBrands>
+              <span class="empty-value">No Brand</span>
+            </ng-template>
+          </td>
+
+          <!-- PRICE -->
+          <td>
+            <ng-container *ngIf="product.brands?.length; else noPrice">
+              <span *ngFor="let brand of product.brands">
+                ₹{{ brand.price }}
+              </span>
+            </ng-container>
+
+            <ng-template #noPrice>
+              <span class="empty-value">-</span>
+            </ng-template>
+          </td>
+
+          <!-- ACTIONS -->
+          <td>
+            <div class="action-buttons">
+
+              <button
+                type="button"
+                class="edit-button"
+                (click)="openEditForm(product)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-button"
+                (click)="deleteProduct(product.id)">
+                Delete
+              </button>
+
+            </div>
+          </td>
+
+        </tr>
+
+        <!-- NO PRODUCTS -->
+        <tr *ngIf="products.length === 0">
+          <td colspan="7" class="no-products">
+            No products found.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <!-- ADD PRODUCT POPUP -->
+  <div class="edit-overlay" *ngIf="showAddForm">
+
+    <div class="edit-form">
+
+      <div class="form-header">
+        <h2>Add New Product</h2>
+
+        <button
+          type="button"
+          class="close-button"
+          (click)="closeAddForm()">
+          ×
+        </button>
+      </div>
+
+      <form (ngSubmit)="addProduct()">
+
+        <div class="form-group">
+          <label>Product Name</label>
+
+          <input
+            type="text"
+            name="productName"
+            [(ngModel)]="newProduct.name"
+            placeholder="Enter product name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Subcategory</label>
+
+          <select
+            name="subCategoryId"
+            [(ngModel)]="newProduct.subCategoryId"
+            required>
+
+            <option [ngValue]="0">
+              Select Subcategory
+            </option>
+
+            <option
+              *ngFor="let subCategory of subCategories"
+              [ngValue]="subCategory.id">
+              {{ subCategory.name }}
+            </option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Brand Name</label>
+
+          <input
+            type="text"
+            name="brandName"
+            [(ngModel)]="newProduct.brandName"
+            placeholder="Enter brand name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Price (₹)</label>
+
+          <input
+            type="number"
+            name="price"
+            [(ngModel)]="newProduct.price"
+            min="1"
+            placeholder="Enter price"
+            required>
+        </div>
+
+        <h3 class="size-heading">Sizes and Quantities</h3>
+
+        <div class="size-grid">
+
+          <div class="form-group">
+            <label>Size S</label>
+            <input
+              type="number"
+              name="sizeS"
+              [(ngModel)]="newProduct.sizeS"
+              min="0">
+          </div>
+
+          <div class="form-group">
+            <label>Size M</label>
+            <input
+              type="number"
+              name="sizeM"
+              [(ngModel)]="newProduct.sizeM"
+              min="0">
+          </div>
+
+          <div class="form-group">
+            <label>Size L</label>
+            <input
+              type="number"
+              name="sizeL"
+              [(ngModel)]="newProduct.sizeL"
+              min="0">
+          </div>
+
+        </div>
+
+        <div class="form-group">
+          <label>Product Images</label>
+
+          <input
+            type="file"
+            accept="image/*"
+            multiple
+            (change)="onImagesSelected($event)">
+        </div>
+
+        <div class="selected-images" *ngIf="selectedImageNames.length">
+
+          <p>Selected Images:</p>
+
+          <span *ngFor="let imageName of selectedImageNames">
+            {{ imageName }}
+          </span>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeAddForm()">
+            Cancel
+          </button>
+
+          <button type="submit" class="save-button">
+            Add Product
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- EDIT PRODUCT POPUP -->
+  <div class="edit-overlay" *ngIf="showEditForm">
+
+    <div class="edit-form">
+
+      <div class="form-header">
+        <h2>Edit Product</h2>
+
+        <button
+          type="button"
+          class="close-button"
+          (click)="closeEditForm()">
+          ×
+        </button>
+      </div>
+
+      <form (ngSubmit)="saveProduct()">
+
+        <div class="form-group">
+          <label>Product Name</label>
+
+          <input
+            type="text"
+            name="editProductName"
+            [(ngModel)]="editProduct.name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Subcategory</label>
+
+          <select
+            name="editSubCategoryId"
+            [(ngModel)]="editProduct.subCategoryId"
+            required>
+
+            <option [ngValue]="0">
+              Select Subcategory
+            </option>
+
+            <option
+              *ngFor="let subCategory of subCategories"
+              [ngValue]="subCategory.id">
+              {{ subCategory.name }}
+            </option>
+
+          </select>
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeEditForm()">
+            Cancel
+          </button>
+
+          <button type="submit" class="save-button">
+            Update Product
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- ADD BRAND POPUP -->
+  <div class="edit-overlay" *ngIf="showAddBrandForm">
+
+    <div class="edit-form">
+
+      <div class="form-header">
+        <h2>Add Brand to Product</h2>
+
+        <button
+          type="button"
+          class="close-button"
+          (click)="closeAddBrandForm()">
+          ×
+        </button>
+      </div>
+
+      <form (ngSubmit)="addBrandToProduct()">
+
+        <div class="form-group">
+          <label>Brand Name</label>
+
+          <input
+            type="text"
+            name="newBrandName"
+            [(ngModel)]="newBrand.name"
+            placeholder="Enter brand name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Brand Price (₹)</label>
+
+          <input
+            type="number"
+            name="newBrandPrice"
+            [(ngModel)]="newBrand.price"
+            min="1"
+            placeholder="Enter price"
+            required>
+        </div>
+
+        <h3 class="size-heading">Sizes and Quantities</h3>
+
+        <div class="size-grid">
+
+          <div class="form-group">
+            <label>Size S</label>
+
+            <input
+              type="number"
+              name="brandSizeS"
+              [(ngModel)]="newBrand.sizeS"
+              min="0">
+          </div>
+
+          <div class="form-group">
+            <label>Size M</label>
+
+            <input
+              type="number"
+              name="brandSizeM"
+              [(ngModel)]="newBrand.sizeM"
+              min="0">
+          </div>
+
+          <div class="form-group">
+            <label>Size L</label>
+
+            <input
+              type="number"
+              name="brandSizeL"
+              [(ngModel)]="newBrand.sizeL"
+              min="0">
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeAddBrandForm()">
+            Cancel
+          </button>
+
+          <button type="submit" class="save-button">
+            Save Brand
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

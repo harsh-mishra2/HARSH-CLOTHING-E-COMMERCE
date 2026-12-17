@@ -1,0 +1,142 @@
+
+.success-page {
+  min-height: 100vh;
+  background: #faf8f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.success-card {
+  width: 100%;
+  max-width: 560px;
+  background: #fff;
+  padding: 55px 45px;
+  text-align: center;
+  border: 1px solid #eee9e1;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.05);
+}
+
+.success-icon {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: #e8f5ec;
+  color: #24864a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 28px;
+  font-size: 43px;
+  font-weight: 600;
+}
+
+.brand-name {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #888;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.success-card h1 {
+  font-size: 32px;
+  color: #171717;
+  margin-bottom: 15px;
+}
+
+.success-description {
+  color: #777;
+  line-height: 1.7;
+  font-size: 14px;
+  max-width: 380px;
+  margin: 0 auto 25px;
+}
+
+.order-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 20px;
+  background: #f0f8f2;
+  color: #24864a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #24864a;
+  border-radius: 50%;
+}
+
+.success-divider {
+  height: 1px;
+  background: #eee;
+  margin: 35px 0;
+}
+
+.success-card h2 {
+  font-size: 20px;
+  color: #222;
+  margin-bottom: 12px;
+}
+
+.delivery-message {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.continue-btn,
+.orders-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  transition: 0.3s ease;
+}
+
+.continue-btn {
+  background: #171717;
+  color: white;
+  border: 1px solid #171717;
+}
+
+.continue-btn:hover {
+  background: #393939;
+}
+
+.orders-btn {
+  margin-top: 12px;
+  background: white;
+  color: #171717;
+  border: 1px solid #ddd;
+}
+
+.orders-btn:hover {
+  border-color: #171717;
+}
+
+.support-text {
+  color: #999;
+  font-size: 12px;
+  margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+  .success-card {
+    padding: 40px 22px;
+  }
+
+  .success-card h1 {
+    font-size: 26px;
+  }
+}

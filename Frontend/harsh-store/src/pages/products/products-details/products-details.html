@@ -1,0 +1,144 @@
+
+@if (isLoading) {
+
+  <div class="loading">
+    <h2>Loading product details...</h2>
+  </div>
+
+} @else if (errorMessage) {
+
+  <div class="error">
+    <h2>{{ errorMessage }}</h2>
+    <button (click)="goBack()">Back to Home</button>
+  </div>
+
+} @else if (product) {
+
+  <section class="product-details">
+
+    <button class="back-button" (click)="goBack()">
+      ← Back to Collection
+    </button>
+
+    <div class="details-container">
+
+      <!-- PRODUCT IMAGE GALLERY -->
+      <div class="details-image">
+
+        @if (selectedBrand?.images?.length) {
+
+          <div class="main-image">
+
+            <img
+              [src]="selectedImage || selectedBrand!.images[0].url"
+              [alt]="product.name">
+
+          </div>
+
+          <div class="image-thumbnails">
+
+            @for (image of selectedBrand!.images; track image.id) {
+
+              <img
+                [src]="image.url"
+                [alt]="product.name"
+                [class.active]="selectedImage === image.url"
+                (click)="selectImage(image.url)">
+
+            }
+
+          </div>
+
+        } @else {
+
+          <div class="image-placeholder">
+            HARSH CLOTHING
+          </div>
+
+        }
+
+      </div>
+
+      <!-- PRODUCT INFORMATION -->
+      <div class="details-info">
+
+        <p class="eyebrow">HARSH CLOTHING COLLECTION</p>
+
+        <h1>{{ product.name }}</h1>
+
+        @if (product.brands.length > 0) {
+
+          <div class="brand-details">
+
+            <h3>{{ selectedBrand?.name }}</h3>
+
+            <h2>₹{{ selectedBrand?.price }}</h2>
+
+            <h4>Choose Size</h4>
+
+            <div class="sizes">
+
+              @for (size of selectedBrand?.sizes ?? []; track size.id) {
+
+                <button
+                  type="button"
+                  class="size-button"
+                  [class.selected]="selectedSize === size.size"
+                  (click)="selectSize(size.size)">
+
+                  {{ size.size }}
+
+                </button>
+
+              } @empty {
+
+                <span>Sizes unavailable</span>
+
+              }
+
+            </div>
+
+          </div>
+
+        } @else {
+
+          <p>Brand details unavailable.</p>
+
+        }
+
+        <!-- QUANTITY -->
+        <div class="quantity-control">
+
+          <label for="quantity">Quantity</label>
+
+          <input
+            id="quantity"
+            type="number"
+            min="1"
+            [(ngModel)]="selectedQuantity">
+
+        </div>
+
+        <!-- ADD TO CART -->
+        <button
+          class="add-cart-button"
+          (click)="addToCart()"
+          [disabled]="isAddingToCart">
+
+          {{ isAddingToCart ? 'Adding...' : 'Add to Cart' }}
+
+        </button>
+
+        @if (cartMessage) {
+
+          <p class="cart-message">{{ cartMessage }}</p>
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+}

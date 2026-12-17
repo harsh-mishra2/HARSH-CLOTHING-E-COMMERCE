@@ -1,0 +1,297 @@
+
+.inventory-management {
+  padding: 30px;
+  color: #29251f;
+  font-family: Arial, sans-serif;
+}
+
+/* Page Header */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.page-header h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #777;
+  font-size: 14px;
+}
+
+.refresh-btn {
+  background: #29251f;
+  color: #fff;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.3s ease;
+}
+
+.refresh-btn:hover {
+  background: #a98245;
+}
+
+/* Summary Cards */
+
+.inventory-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #fff;
+  border: 1px solid #e8e4dd;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.summary-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f0e7;
+  color: #a98245;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.summary-card p {
+  color: #777;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.summary-card h3 {
+  font-size: 23px;
+}
+
+/* Table Section */
+
+.table-section {
+  background: #fff;
+  border: 1px solid #e8e4dd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.section-heading {
+  padding: 22px;
+  border-bottom: 1px solid #eee;
+}
+
+.section-heading h3 {
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.section-heading p {
+  color: #777;
+  font-size: 13px;
+}
+
+/* Inventory Table */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+thead {
+  background: #f8f6f2;
+}
+
+th {
+  text-align: left;
+  padding: 16px;
+  color: #777;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td {
+  padding: 17px 16px;
+  border-top: 1px solid #eee;
+  font-size: 13px;
+  color: #555;
+}
+
+tbody tr:hover {
+  background: #fcfbf9;
+}
+
+.product-name {
+  color: #29251f;
+  font-weight: 600;
+}
+
+.stock-value {
+  font-weight: 600;
+  color: #29251f;
+}
+
+/* Stock Status */
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.in-stock {
+  background: #edf5ed;
+  color: #47764a;
+}
+
+.low-stock {
+  background: #fff4df;
+  color: #a66a13;
+}
+
+.out-of-stock {
+  background: #fcebea;
+  color: #c0392b;
+}
+
+.unknown-stock {
+  background: #f0f0f0;
+  color: #777;
+}
+
+/* Loading, Error and Empty States */
+
+.loading-message,
+.error-message {
+  background: #fff;
+  border: 1px solid #e8e4dd;
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+  color: #777;
+}
+
+.error-message {
+  color: #c0392b;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 35px;
+  color: #888;
+}
+
+/* Back Link */
+
+.back-section {
+  margin-top: 30px;
+}
+
+.back-section a {
+  color: #a98245;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.back-section a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+  .inventory-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .inventory-management {
+    padding: 18px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .page-header h2 {
+    font-size: 21px;
+  }
+
+  .inventory-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Stock Quantity Input */
+
+.quantity-input {
+  width: 110px;
+  padding: 9px 10px;
+  border: 1px solid #ded8cd;
+  border-radius: 5px;
+  outline: none;
+  font-size: 13px;
+  color: #29251f;
+  background: #fff;
+}
+
+.quantity-input:focus {
+  border-color: #a98245;
+}
+
+/* Update Stock Button */
+
+.update-btn {
+  background: #29251f;
+  color: #fff;
+  border: none;
+  padding: 9px 13px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.update-btn:hover {
+  background: #a98245;
+}
+
+.update-btn:active {
+  transform: scale(0.97);
+}
+
+/* Table Width */
+
+table {
+  min-width: 1050px;
+}

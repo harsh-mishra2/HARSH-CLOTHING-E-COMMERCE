@@ -1,0 +1,177 @@
+
+<div class="inventory-management">
+
+  <div class="page-header">
+    <div>
+      <h2>Inventory Management</h2>
+      <p>Monitor product sizes and available stock in your store.</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-btn"
+      (click)="loadInventory()">
+      Refresh
+    </button>
+  </div>
+
+  <div class="inventory-summary">
+
+    <div class="summary-card">
+      <div class="summary-icon">▦</div>
+      <div>
+        <p>Total Inventory Units</p>
+        <h3>{{ getTotalStock() }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon">!</div>
+      <div>
+        <p>Low Stock Items</p>
+        <h3>{{ getLowStockCount() }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon">×</div>
+      <div>
+        <p>Out of Stock Items</p>
+        <h3>{{ getOutOfStockCount() }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon">□</div>
+      <div>
+        <p>Inventory Records</p>
+        <h3>{{ inventory.length }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  @if (isLoading) {
+
+    <div class="loading-message">
+      Loading inventory...
+    </div>
+
+  } @else if (errorMessage) {
+
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+
+  } @else {
+
+    <div class="table-section">
+
+      <div class="section-heading">
+        <div>
+          <h3>Product Inventory</h3>
+          <p>Manage available stock using your Inventory Microservice.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Brand</th>
+              <th>Available Stock</th>
+              <th>Status</th>
+              <th>Update Quantity</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (item of inventory; track item.productId) {
+
+              <tr>
+
+                <td class="product-name">
+                  {{ item.productName }}
+                </td>
+
+                <td>{{ item.categoryName }}</td>
+
+                <td>{{ item.brandName }}</td>
+
+                <td class="stock-value">
+                  @if (item.stock !== null) {
+                    {{ item.stock }} units
+                  } @else {
+                    Not Added
+                  }
+                </td>
+
+                <td>
+                  <span
+                    class="status-badge"
+                    [ngClass]="{
+                      'in-stock': item.stock !== null && item.stock > 5,
+                      'low-stock': item.stock !== null && item.stock > 0 && item.stock <= 5,
+                      'out-of-stock': item.stock === 0,
+                      'unknown-stock': item.stock === null
+                    }">
+                    {{ getStockStatus(item.stock) }}
+                  </span>
+                </td>
+
+                <td>
+                  <input
+                    type="number"
+                    class="quantity-input"
+                    min="0"
+                    step="1"
+                    [value]="item.stock ?? 0"
+                    (input)="item.newQuantity = $any($event.target).valueAsNumber"
+                    placeholder="Enter quantity">
+                </td>
+
+                <td>
+                  <button
+                    type="button"
+                    class="update-btn"
+                    (click)="updateStock(
+                      item,
+                      item.newQuantity ?? item.stock ?? 0
+                    )">
+                    {{ item.stock === null ? 'Add Stock' : 'Update Stock' }}
+                  </button>
+                </td>
+
+              </tr>
+
+            } @empty {
+
+              <tr>
+                <td colspan="7" class="empty-message">
+                  No products found.
+                </td>
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  }
+
+  <div class="back-section">
+    <a routerLink="/admin">← Back to Dashboard</a>
+  </div>
+
+</div>

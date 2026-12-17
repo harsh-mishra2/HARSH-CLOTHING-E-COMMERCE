@@ -1,0 +1,183 @@
+
+<div class="order-management">
+
+  <div class="page-header">
+    <div>
+      <h2>Orders Management</h2>
+      <p>View customer orders and manage their status.</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-btn"
+      (click)="loadOrders()">
+      Refresh
+    </button>
+  </div>
+
+  <!-- Summary Cards -->
+
+  <div class="order-summary">
+
+    <div class="summary-card">
+      <div class="summary-icon">▣</div>
+      <div>
+        <p>Total Orders</p>
+        <h3>{{ getTotalOrders() }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon">₹</div>
+      <div>
+        <p>Order Revenue</p>
+        <h3>₹{{ getTotalRevenue() | number:'1.2-2' }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon">◷</div>
+      <div>
+        <p>Payment Pending</p>
+        <h3>{{ getPendingOrders() }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon">✓</div>
+      <div>
+        <p>Confirmed Orders</p>
+        <h3>{{ getConfirmedOrders() }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Orders List -->
+
+  @if (isLoading) {
+
+    <div class="loading-message">
+      Loading orders...
+    </div>
+
+  } @else if (errorMessage) {
+
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+
+  } @else {
+
+    <div class="table-section">
+
+      <div class="section-heading">
+        <div>
+          <h3>All Customer Orders</h3>
+          <p>Manage and track orders placed in your store.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Order Number</th>
+              <th>Customer</th>
+              <th>Order Date</th>
+              <th>Items</th>
+              <th>Total Amount</th>
+              <th>Status</th>
+              <th>Update Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (order of orders; track order.id) {
+
+              <tr>
+
+                <td>#{{ order.id }}</td>
+
+                <td class="order-number">
+                  {{ order.orderNumber }}
+                </td>
+
+                <td>
+                  <div class="customer-info">
+                    <strong>{{ order.customerName || 'Customer' }}</strong>
+                    <span>{{ order.email || 'Email unavailable' }}</span>
+                  </div>
+                </td>
+
+                <td>
+                  {{ order.orderDate | date:'dd MMM yyyy, hh:mm a' }}
+                </td>
+
+                <td>
+                  {{ order.items?.length ?? 0 }}
+                </td>
+
+                <td class="amount">
+                  ₹{{ order.totalAmount | number:'1.2-2' }}
+                </td>
+
+                <td>
+                  <span
+                    class="status-badge"
+                    [ngClass]="getStatusClass(order.status)">
+                    {{ order.status }}
+                  </span>
+                </td>
+
+                <td>
+                  <select
+                    class="status-select"
+                    [value]="order.status"
+                    [disabled]="updatingOrderId === order.id"
+                    (change)="updateStatus(order, $event)">
+
+                    @for (status of orderStatuses; track status) {
+                      <option [value]="status">
+                        {{ status.replace('_', ' ') }}
+                      </option>
+                    }
+
+                  </select>
+
+                  @if (updatingOrderId === order.id) {
+                    <small class="updating-text">Updating...</small>
+                  }
+                </td>
+
+              </tr>
+
+            } @empty {
+
+              <tr>
+                <td colspan="8" class="empty-message">
+                  No orders found.
+                </td>
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  }
+
+  <div class="back-section">
+    <a routerLink="/admin">← Back to Dashboard</a>
+  </div>
+
+</div>

@@ -1,0 +1,180 @@
+
+<div class="checkout-container">
+
+  <!-- HEADER -->
+  <div class="checkout-header">
+    <h1>HARSH CLOTHING</h1>
+    <p>Secure Checkout</p>
+  </div>
+
+  <!-- LOADING -->
+  <div *ngIf="isLoading" class="loading">
+    Loading checkout...
+  </div>
+
+  <!-- ERROR -->
+  <div *ngIf="!isLoading && errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- CHECKOUT CONTENT -->
+  <div
+    *ngIf="!isLoading && !errorMessage && cart?.items?.length > 0"
+    class="checkout-grid"
+  >
+
+    <!-- DELIVERY INFORMATION -->
+    <div class="checkout-form">
+
+      <h2>Delivery Information</h2>
+
+      <form (ngSubmit)="placeOrder()" #checkoutForm="ngForm">
+
+        <label>Full Name</label>
+        <input
+          type="text"
+          name="customerName"
+          [(ngModel)]="customer.customerName"
+          required
+          placeholder="Enter your full name"
+        >
+
+        <label>Email Address</label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="customer.email"
+          email
+          placeholder="Enter your email"
+        >
+
+        <label>Phone Number</label>
+        <input
+          type="tel"
+          name="phone"
+          [(ngModel)]="customer.phone"
+          required
+          pattern="[0-9]{10}"
+          maxlength="10"
+          placeholder="Enter 10-digit phone number"
+        >
+
+        <label>Full Address</label>
+        <textarea
+          name="address"
+          [(ngModel)]="customer.address"
+          required
+          placeholder="House number, street, area"
+        ></textarea>
+
+        <div class="form-row">
+
+          <div>
+            <label>City</label>
+            <input
+              type="text"
+              name="city"
+              [(ngModel)]="customer.city"
+              required
+              placeholder="Enter city"
+            >
+          </div>
+
+          <div>
+            <label>State</label>
+            <input
+              type="text"
+              name="state"
+              [(ngModel)]="customer.state"
+              required
+              placeholder="Enter state"
+            >
+          </div>
+
+        </div>
+
+        <label>Pincode</label>
+        <input
+          type="text"
+          name="pincode"
+          [(ngModel)]="customer.pincode"
+          required
+          pattern="[0-9]{6}"
+          maxlength="6"
+          placeholder="Enter 6-digit pincode"
+        >
+
+        <button
+          type="submit"
+          class="place-order-btn"
+          [disabled]="
+            checkoutForm.invalid ||
+            isPlacingOrder ||
+            !cart?.items?.length
+          "
+        >
+          {{ isPlacingOrder ? 'Placing Order...' : 'Continue to Payment' }}
+        </button>
+
+      </form>
+
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="order-summary">
+
+      <h2>Order Summary</h2>
+
+      <div
+        *ngFor="let item of cart.items"
+        class="summary-item"
+      >
+
+        <div>
+          <h3>
+            {{ item.productName || item.name || 'Clothing Product' }}
+          </h3>
+          <p>Quantity: {{ item.quantity }}</p>
+        </div>
+
+        <strong>
+          ₹{{ item.price * item.quantity | number:'1.2-2' }}
+        </strong>
+
+      </div>
+
+      <div class="summary-total">
+        <span>Total Amount</span>
+        <strong>₹{{ totalAmount | number:'1.2-2' }}</strong>
+      </div>
+
+      <button
+        type="button"
+        class="back-btn"
+        (click)="goBack()"
+      >
+        Back to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- EMPTY CART -->
+  <div
+    *ngIf="!isLoading && !errorMessage && cart && !cart.items?.length"
+    class="empty-cart"
+  >
+    <h2>Your cart is empty</h2>
+    <p>Add some products before proceeding to checkout.</p>
+
+    <button
+      type="button"
+      class="back-btn"
+      (click)="goBack()"
+    >
+      Back to Cart
+    </button>
+  </div>
+
+</div>

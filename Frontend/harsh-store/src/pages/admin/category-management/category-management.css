@@ -1,0 +1,156 @@
+
+.category-management {
+  padding: 30px;
+  color: #29251f;
+  font-family: Arial, sans-serif;
+}
+
+/* PAGE HEADER */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.page-header h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #777;
+  font-size: 14px;
+}
+
+/* BUTTONS */
+.refresh-btn {
+  background: #29251f;
+  color: #fff;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.refresh-btn:hover {
+  background: #a98245;
+}
+
+/* SUMMARY */
+.category-summary {
+  margin-bottom: 25px;
+}
+
+.category-summary > div {
+  background: #fff;
+  border: 1px solid #e8e4dd;
+  border-radius: 8px;
+  padding: 22px;
+  width: 220px;
+}
+
+.category-summary span {
+  color: #777;
+  font-size: 13px;
+}
+
+.category-summary h3 {
+  font-size: 30px;
+  margin-top: 10px;
+}
+
+/* CATEGORY GRID */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.category-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  padding: 22px;
+  border: 1px solid #e8e4dd;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  border-color: #a98245;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+}
+
+.category-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4efe6;
+  color: #a98245;
+  border-radius: 8px;
+  font-size: 25px;
+}
+
+.category-info h3 {
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.category-info p {
+  font-size: 13px;
+  color: #777;
+}
+
+/* STATES */
+.loading-message,
+.empty-message,
+.error-message {
+  padding: 25px;
+  text-align: center;
+  background: #fff;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.error-message {
+  color: #c62828;
+}
+
+/* BACK LINK */
+.back-section {
+  margin-top: 30px;
+}
+
+.back-section a {
+  color: #a98245;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.back-section a:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .category-management {
+    padding: 18px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  .category-summary > div {
+    width: 100%;
+  }
+}

@@ -1,0 +1,123 @@
+<div class="admin-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>HARSH</h2>
+            <span>CLOTHING</span>
+        </div>
+
+        <nav>
+            <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a routerLink="/admin/products" routerLinkActive="active">
+                <span>□</span> Products
+            </a>
+
+            <a routerLink="/admin/categories" routerLinkActive="active">
+                <span>▤</span> Categories
+            </a>
+
+            <a routerLink="/admin/brands" routerLinkActive="active">
+                <span>◇</span> Brands
+            </a>
+
+            <a routerLink="/admin/inventory" routerLinkActive="active">
+                <span>▧</span> Inventory
+            </a>
+
+            <a routerLink="/admin/orders" routerLinkActive="active">
+                <span>▣</span> Orders
+            </a>
+        </nav>
+
+        <button class="logout-btn" (click)="logout()">
+            Logout
+        </button>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to HARSH CLOTHING administration</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-icon">A</div>
+                <span>Store Admin</span>
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Products</p>
+                <h2>9</h2>
+                <span>Products in store</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Categories</p>
+                <h2>3</h2>
+                <span>Men, Women, Kids</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Brands</p>
+                <h2>8</h2>
+                <span>Available brands</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Admin Access</p>
+                <h2>STORE</h2>
+                <span>Authorized account</span>
+            </div>
+
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+
+            <h2>Quick Actions</h2>
+
+            <div class="action-grid">
+
+                <div class="action-card">
+                    <h3>Add Product</h3>
+                    <p>Add a new product to your store.</p>
+                    <button routerLink="/admin/products">Add Product</button>
+                </div>
+
+                <div class="action-card">
+                    <h3>Manage Products</h3>
+                    <p>Edit or delete existing products.</p>
+                    <button routerLink="/admin/products">View Products</button>
+                </div>
+
+                <div class="action-card">
+                    <h3>Manage Categories</h3>
+                    <p>Organize your product categories.</p>
+                    <button routerLink="/admin/categories">View Categories</button>
+                </div>
+
+                <div class="action-card">
+                    <h3>Manage Images</h3>
+                    <p>Upload and replace product images.</p>
+                    <button routerLink="/admin/products">Manage Images</button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</div>

@@ -1,0 +1,283 @@
+<!-- NAVBAR -->
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+  <div class="logo">
+    HARSH CLOTHING<span>.</span>
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#products">Shop</a>
+  </nav>
+
+  <div class="nav-actions">
+
+    @if (isStoreUser) {
+    <a routerLink="/admin" class="admin-nav-btn">
+      Admin Dashboard
+    </a>
+    }
+
+    <input type="text" placeholder="Search products or brands..." [value]="searchTerm" (input)="onSearch($event)"
+      class="search-input">
+
+    <a routerLink="/cart" class="cart-link">
+      🛒 Cart ({{ cartCount }})
+    </a>
+
+@if (isLoggedIn) {
+
+  <div class="settings-menu">
+
+    <button type="button" class="settings-btn">
+      <span class="settings-icon">⚙</span>
+      <span>Settings</span>
+      <span class="settings-arrow"></span>
+    </button>
+
+    <div class="settings-dropdown">
+
+      <a routerLink="/change-password">
+        🔒 Change Password
+      </a>
+
+      <button type="button" class="dropdown-logout" (click)="logout()">
+        ↗ Logout
+      </button>
+
+    </div>
+
+  </div>
+
+} @else {
+
+  <a routerLink="/login" class="nav-login-btn">
+    Login
+  </a>
+
+  <a routerLink="/signup" class="nav-signup-btn">
+    Sign Up <span>↗</span>
+  </a>
+
+}
+
+   
+  </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="hero-content">
+
+    <p class="eyebrow">NEW COLLECTION 2026</p>
+
+    <h1>
+      Style that speaks.<br>
+      Confidence that lasts.
+    </h1>
+
+    <p>
+      Discover timeless fashion and everyday essentials
+      designed for your lifestyle.
+    </p>
+
+    <a href="#products" class="shop-button">
+      Explore Collection
+    </a>
+
+  </div>
+</section>
+
+<!-- CATEGORY SECTION -->
+<section class="section" id="categories">
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">EXPLORE</p>
+      <h2>Shop by Category</h2>
+    </div>
+
+    <span>{{ categories.length }} Categories</span>
+  </div>
+
+  @if (isLoading) {
+  <p>Loading categories...</p>
+  } @else if (errorMessage) {
+  <p>{{ errorMessage }}</p>
+  } @else {
+
+  <div class="category-grid">
+
+    @for (category of categories; track category.id) {
+
+    <div class="category-card">
+
+      <h3>{{ category.name }}</h3>
+
+      <p>
+        {{ category.subCategories.length }} Collections
+      </p>
+
+      <div class="subcategory-list">
+        @for (sub of category.subCategories; track sub.id) {
+        <span>{{ sub.name }}</span>
+        }
+      </div>
+
+    </div>
+
+    }
+
+  </div>
+  }
+
+</section>
+
+<!-- PRODUCT SECTION -->
+<section class="section" id="products">
+
+  <!-- COLLECTION HEADING -->
+  <div class="section-heading">
+
+    <div>
+      <p class="eyebrow">OUR COLLECTION</p>
+
+      <h2>
+        @if (searchTerm.trim()) {
+        Search Results
+        } @else if (selectedCategory !== 'All') {
+        {{ selectedCategory }} Collection
+        } @else {
+        Featured Products
+        }
+      </h2>
+    </div>
+
+
+
+  </div>
+
+  <!-- CATEGORY FILTERS -->
+  <div class="category-filters">
+
+    <button type="button" [class.active]="selectedCategory === 'All'" (click)="selectCategory('All')">
+      All
+    </button>
+
+    @for (category of categories; track category.id) {
+
+    <button type="button" [class.active]="selectedCategory === category.name" (click)="selectCategory(category.name)">
+      {{ category.name }}
+    </button>
+
+    }
+
+  </div>
+
+  <!-- SEARCH STATUS -->
+  @if (isSearching) {
+  <p>Searching products...</p>
+  }
+
+  <!-- LOADING -->
+  @if (isLoading) {
+
+  <p>Loading products...</p>
+
+  } @else if (errorMessage) {
+
+  <p>{{ errorMessage }}</p>
+
+  } @else if (displayedProducts.length === 0) {
+
+  <p class="no-products">
+    No products found for "{{ searchTerm }}"
+  </p>
+
+  } @else {
+
+
+
+
+  <!-- PRODUCT GRID -->
+  <div class="product-grid">
+
+    @for (product of displayedProducts; track $index) {
+
+    <div class="product-card" (click)="viewProduct(product)">
+
+      <div class="product-image">
+
+        @if (product.imageUrl) {
+
+        <img [src]="product.imageUrl" [alt]="product.name">
+
+        } @else {
+
+        <div class="image-placeholder">
+          HARSH CLOTHING
+        </div>
+
+        }
+
+      </div>
+
+      <div class="product-info">
+
+        <p class="product-category">
+          {{ product.category }} / {{ product.subCategory }}
+        </p>
+
+        <h3>{{ product.name }}</h3>
+
+        <p class="brand">
+          {{ product.brandName }}
+        </p>
+
+        @if (product.price !== undefined) {
+        <p class="price">₹{{ product.price }}</p>
+        } @else {
+        <p class="price">Price unavailable</p>
+        }
+
+        @if (product.sizes.length > 0) {
+
+        <div class="sizes">
+          @for (size of product.sizes; track size.id) {
+          <span>{{ size.size }}</span>
+          }
+        </div>
+
+        }
+
+      </div>
+
+    </div>
+
+    }
+
+  </div>
+
+  }
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <h2>HARSH CLOTHING.</h2>
+
+  <p>
+    Style that speaks. Confidence that lasts.
+  </p>
+
+  <small>
+    © 2026 Harsh Clothing. All rights reserved.
+  </small>
+
+</footer>

@@ -1,0 +1,60 @@
+
+<div class="orders-container">
+
+  <h2>My Orders</h2>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    Loading your orders...
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="!loading && errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Empty Orders -->
+  <div *ngIf="!loading && !errorMessage && orders.length === 0"
+       class="empty-orders">
+    <h3>No orders found</h3>
+    <p>You haven't placed any orders yet.</p>
+  </div>
+
+  <!-- Order List -->
+  <div *ngIf="!loading && !errorMessage && orders.length > 0">
+
+    <div *ngFor="let order of orders" class="order-card">
+
+      <div class="order-header">
+        <div>
+          <h3>Order #{{ order.orderNumber }}</h3>
+          <p>{{ order.orderDate | date:'medium' }}</p>
+        </div>
+
+        <span class="status">{{ order.status }}</span>
+      </div>
+
+      <div class="order-items">
+
+        <div *ngFor="let item of order.items" class="order-item">
+          <div>
+            <p><strong>Product ID:</strong> {{ item.productId }}</p>
+            <p><strong>Brand ID:</strong> {{ item.brandId }}</p>
+            <p><strong>Quantity:</strong> {{ item.quantity }}</p>
+          </div>
+
+          <h4>₹{{ item.price }}</h4>
+        </div>
+
+      </div>
+
+      <div class="order-footer">
+        <strong>Total Amount</strong>
+        <h3>₹{{ order.totalAmount }}</h3>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

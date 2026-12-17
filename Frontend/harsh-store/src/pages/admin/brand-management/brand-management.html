@@ -1,0 +1,128 @@
+
+<div class="brand-management">
+
+  <div class="page-header">
+
+    <div>
+      <h2>Brand Management</h2>
+      <p>View and manage the brands available in your store.</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-btn"
+      (click)="loadBrands()">
+      Refresh
+    </button>
+
+  </div>
+
+  <div class="brand-summary">
+
+    <div class="summary-card">
+      <div class="summary-icon">◇</div>
+
+      <div>
+        <p>Total Brands</p>
+        <h3>{{ brands.length }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon">□</div>
+
+      <div>
+        <p>Total Products</p>
+        <h3>
+          {{ getTotalProducts() }}
+        </h3>
+      </div>
+    </div>
+
+  </div>
+
+  @if (isLoading) {
+
+    <div class="loading-message">
+      Loading brands...
+    </div>
+
+  } @else if (errorMessage) {
+
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+
+  } @else {
+
+    <div class="section-heading">
+      <div>
+        <h3>All Brands</h3>
+        <p>Brands collected from your existing products.</p>
+      </div>
+    </div>
+
+    <div class="brand-grid">
+
+      @for (brand of brands; track brand.id ?? brand.name) {
+
+        <div class="brand-card">
+
+          <div class="brand-card-header">
+
+            <div class="brand-icon">
+              {{ brand.name?.charAt(0)?.toUpperCase() }}
+            </div>
+
+            <span class="brand-status">
+              Available
+            </span>
+
+          </div>
+
+          <div class="brand-info">
+
+            <h3>{{ brand.name }}</h3>
+
+            <p>
+              Brand ID: {{ brand.id ?? 'N/A' }}
+            </p>
+
+          </div>
+
+          <div class="brand-details">
+
+            <div>
+              <span>Products</span>
+              <strong>{{ brand.productCount }}</strong>
+            </div>
+
+            @if (brand.price != null) {
+              <div>
+                <span>Price</span>
+                <strong>₹{{ brand.price }}</strong>
+              </div>
+            }
+
+          </div>
+
+        </div>
+
+      } @empty {
+
+        <div class="empty-message">
+          <h3>No Brands Found</h3>
+          <p>Brands will appear here when they are associated with products.</p>
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+  <div class="back-section">
+    <a routerLink="/admin">← Back to Dashboard</a>
+  </div>
+
+</div>

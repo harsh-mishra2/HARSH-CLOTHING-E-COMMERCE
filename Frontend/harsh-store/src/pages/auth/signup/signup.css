@@ -1,0 +1,135 @@
+
+/* PAGE BACKGROUND */
+.min-h-screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff 0%, transparent 30%),
+    radial-gradient(circle at 85% 80%, #d8c3a5 0%, transparent 35%),
+    linear-gradient(135deg, #eee6dc, #d6c4ae, #f7f2eb);
+}
+
+/* FASHION DECORATIVE CIRCLES */
+.min-h-screen::before,
+.min-h-screen::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(145, 111, 68, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.min-h-screen::before {
+  width: 450px;
+  height: 450px;
+  top: -180px;
+  right: -100px;
+}
+
+.min-h-screen::after {
+  width: 350px;
+  height: 350px;
+  bottom: -150px;
+  left: -100px;
+}
+
+/* LOGIN / SIGNUP CARD */
+.min-h-screen > div {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  padding: 38px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  box-shadow: 0 25px 70px rgba(70, 48, 25, 0.18);
+  color: #29251f;
+}
+
+/* BRAND HEADING */
+.min-h-screen h1 {
+  color: #29251f;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.min-h-screen h2 {
+  color: #29251f;
+}
+
+/* TEXT */
+.min-h-screen p,
+.min-h-screen label {
+  color: #62594e;
+}
+
+/* INPUT FIELDS */
+.min-h-screen input {
+  width: 100%;
+  padding: 13px 15px;
+  margin-top: 7px;
+  background: #faf8f5;
+  color: #29251f;
+  border: 1px solid #ded5c9;
+  border-radius: 9px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.min-h-screen input:focus {
+  border-color: #a98245;
+  box-shadow: 0 0 0 3px rgba(169, 130, 69, 0.12);
+}
+
+/* BUTTON */
+.min-h-screen button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #29251f;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.min-h-screen button:hover {
+  background: #a98245;
+  transform: translateY(-2px);
+}
+
+/* LINKS */
+.min-h-screen a {
+  color: #a17a42;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.min-h-screen a:hover {
+  color: #29251f;
+  text-decoration: underline;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .min-h-screen > div {
+    padding: 25px 20px;
+  }
+
+  .min-h-screen h1 {
+    font-size: 25px;
+  }
+}

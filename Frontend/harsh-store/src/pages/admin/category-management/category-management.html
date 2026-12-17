@@ -1,0 +1,81 @@
+
+<div class="category-management">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h2>Category Management</h2>
+      <p>View and manage your store categories.</p>
+    </div>
+
+    <button type="button" class="refresh-btn" (click)="loadCategories()">
+      ↻ Refresh
+    </button>
+  </div>
+
+  <!-- Loading -->
+  @if (isLoading) {
+    <div class="loading-message">
+      Loading categories...
+    </div>
+  }
+
+  <!-- Error -->
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+  }
+
+  <!-- Categories -->
+  @if (!isLoading && !errorMessage) {
+
+    <div class="category-summary">
+      <div>
+        <span>Total Categories</span>
+        <h3>{{ categories.length }}</h3>
+      </div>
+    </div>
+
+    @if (categories.length > 0) {
+
+      <div class="category-grid">
+
+        @for (category of categories; track category.id) {
+
+          <div class="category-card">
+
+            <div class="category-icon">
+              ◈
+            </div>
+
+            <div class="category-info">
+              <h3>{{ category.name }}</h3>
+
+              <p>
+                {{ category.subCategories?.length ?? 0 }}
+                Subcategories
+              </p>
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="empty-message">
+        No categories found.
+      </div>
+
+    }
+
+  }
+
+  <div class="back-section">
+    <a routerLink="/admin">← Back to Dashboard</a>
+  </div>
+
+</div>
