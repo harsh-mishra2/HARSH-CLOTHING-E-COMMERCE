@@ -6,6 +6,16 @@ A full-stack e-commerce application built using Angular and Spring Boot Microser
 
 HARSH CLOTHING is an online shopping platform that allows customers to browse products, manage shopping carts, place orders, and make secure payments. It also provides an admin dashboard to manage products, categories, brands, inventory, and orders.
 
+📸 Application Screenshots
+
+Screenshots of the HARSH CLOTHING e-commerce application.
+
+Homepage	Product Listing
+	
+Product Details	Shopping Cart
+	
+Checkout	Admin Dashboard
+	
 ## Technology Stack
 
 ### Frontend
