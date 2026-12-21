@@ -10,27 +10,37 @@ The platform also includes an admin dashboard for managing products, categories,
 
 The application follows a microservices architecture, with independent backend services communicating through an API Gateway and service discovery.
 
-Project Screenshots
+## Project Screenshots
 
-1. Homepage
+### 1. Homepage
+![Homepage](screenshots/homepage.jpg)
 
-2. Products
+### 2. Products
+![Products](screenshots/products.jpg)
 
-3. Product Details
+### 3. Product Details
+![Product Details](screenshots/product-details.jpg)
 
-4. Login
+### 4. Login
+![Login](screenshots/login.jpg)
 
-5. Signed-in Homepage
+### 5. Signed-in Homepage
+![Signed-in Homepage](screenshots/signed-in-homepage.jpg)
 
-6. Admin Dashboard
+### 6. Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.jpg)
 
-7. Admin Orders
+### 7. Admin Orders
+![Admin Orders](screenshots/admin-orders.jpg)
 
-8. Shopping Cart
+### 8. Shopping Cart
+![Shopping Cart](screenshots/cart.jpg)
 
-9. Stripe Checkout Test
+### 9. Stripe Checkout
+![Stripe Checkout](screenshots/stripe-checkout-test.jpg)
 
-10. Payment Success
+### 10. Payment Success
+![Payment Success](screenshots/payment-success.jpg)
 
 Technology Stack
 
