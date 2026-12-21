@@ -1,157 +1,318 @@
-HARSH CLOTHING – Full-Stack E-Commerce Platform
+HARSH CLOTHING
 
-A full-stack e-commerce application built with Angular, Java, Spring Boot Microservices, MySQL, AWS S3, Apache Kafka and Stripe.
+Full-Stack E-Commerce Platform | Angular · Java · Spring Boot · Microservices
 
-Project Overview
+<p align="center">
+  A full-stack e-commerce application engineered with Angular and Spring Boot Microservices, featuring secure authentication, product and inventory management, order processing, payment integration and cloud-based image storage.
+</p>
 
-HARSH CLOTHING is a full-stack online shopping platform that provides customers with a seamless shopping experience. Users can browse products, view product details, manage their shopping carts, place orders and complete payments.
+⸻
 
-The platform also includes an admin dashboard for managing products, categories, brands, inventory and customer orders.
+01. Project Overview
 
-The application follows a microservices architecture, with independent backend services communicating through an API Gateway and service discovery.
+HARSH CLOTHING is a full-stack e-commerce platform developed to provide an integrated online shopping experience for customers and a centralized management interface for administrators.
 
-## Project Screenshots
+The application follows a microservices-based backend architecture, separating business responsibilities into independent services. The Angular frontend communicates with backend services through a centralized API Gateway, while Eureka provides service discovery.
 
-### 1. Homepage
-![Homepage](screenshots/homepage.jpg)
+The platform covers the major workflows of an e-commerce application, including customer authentication, product discovery, cart management, order processing, inventory operations and payment handling.
 
-### 2. Products
-![Products](screenshots/products.jpg)
+Project Objectives
 
-### 3. Product Details
-![Product Details](screenshots/product-details.jpg)
+* Develop a modular and maintainable e-commerce application.
+* Implement secure authentication and role-based authorization.
+* Separate business functionalities into independent microservices.
+* Integrate external services for payments, image storage and notifications.
+* Build customer-facing and administrative interfaces using Angular.
 
-### 4. Login
-![Login](screenshots/login.jpg)
+⸻
 
-### 5. Signed-in Homepage
-![Signed-in Homepage](screenshots/signed-in-homepage.jpg)
+02. Technology Stack
 
-### 6. Admin Dashboard
-![Admin Dashboard](screenshots/admin-dashboard.jpg)
+Frontend Development
 
-### 7. Admin Orders
-![Admin Orders](screenshots/admin-orders.jpg)
+Technology	Implementation
+Angular	Standalone component-based application
+TypeScript	Application logic and type safety
+HTML5 / CSS3	User interface development
+RxJS	Reactive programming and asynchronous data handling
+Angular Reactive Forms	Form handling and validation
+Angular HttpClient	REST API communication
 
-### 8. Shopping Cart
-![Shopping Cart](screenshots/cart.jpg)
+Backend Development
 
-### 9. Stripe Checkout
-![Stripe Checkout](screenshots/stripe-checkout-test.jpg)
+Technology	Implementation
+Java	Core application development
+Spring Boot	Backend microservices
+Spring MVC	REST API development
+Spring Data JPA	Database persistence
+Hibernate	Object-relational mapping
+Spring Security	Authentication and authorization
+JWT	Token-based authentication
+Spring Cloud Gateway	Centralized API routing
+Netflix Eureka	Service discovery
+OpenFeign	Inter-service communication
 
-### 10. Payment Success
-![Payment Success](screenshots/payment-success.jpg)
+Database and Cloud Infrastructure
 
-Technology Stack
+* MySQL – Relational database management.
+* AWS S3 – Product image storage.
+* AWS EC2 – Cloud deployment practice and infrastructure testing.
+* Docker – Containerization and service deployment practice.
+* Linux – Server administration and deployment environment.
 
-Frontend
+Messaging and External Integrations
 
-* Angular (Standalone Components)
-* TypeScript
-* HTML5
-* CSS3
-* RxJS
-* Angular Reactive Forms
-* Angular HttpClient
-
-Backend
-
-* Java
-* Spring Boot
-* Spring MVC
-* Spring Data JPA
-* Hibernate
-* Spring Security
-* RESTful APIs
-* JWT Authentication and Authorization
-* Spring Cloud Gateway
-* Netflix Eureka
-* OpenFeign
-
-Database
-
-* MySQL
-
-Cloud and Storage
-
-* Amazon Web Services (AWS)
-* AWS S3 for product image storage
-
-Messaging and Payments
-
-* Apache Kafka
-* Stripe Payment Integration
-* Twilio WhatsApp Notifications
+* Apache Kafka – Asynchronous event-driven communication.
+* Stripe – Payment integration and checkout workflow.
+* Twilio WhatsApp – WhatsApp notification integration.
 
 Development Tools
 
-* IntelliJ IDEA
-* Visual Studio Code
-* Maven
-* Git and GitHub
-* Postman
+IntelliJ IDEA · Visual Studio Code · Maven · Git · GitHub · Postman
 
-Microservices Architecture
+⸻
 
-The application is organized into independent services:
+03. System Architecture
 
-1. API Gateway – Routes incoming client requests to backend services.
-2. Eureka Server – Provides service discovery and registration.
-3. Authentication Service – Handles user registration, login and authentication.
-4. Product Service – Manages products, categories, brands and product images.
-5. Cart Service – Manages customer shopping carts.
-6. Order Service – Handles order creation and order management.
-7. Payment Service – Handles Stripe payment integration.
-8. Inventory Service – Manages product stock and inventory.
-9. Notification Service – Handles notifications, including WhatsApp integration.
+The backend is structured around independent Spring Boot microservices. Each service is responsible for a specific business domain.
 
-Apache Kafka is used for asynchronous communication between relevant backend services.
+Architecture Components
 
-Key Features
+Component	Responsibility
+API Gateway	Routes frontend requests to appropriate backend services
+Eureka Server	Registers and discovers available microservices
+Authentication Service	Handles user registration, login and authentication
+Product Service	Manages products, brands, categories and product images
+Cart Service	Handles shopping cart operations
+Order Service	Manages order creation and order lifecycle
+Payment Service	Integrates payment processing
+Inventory Service	Maintains product stock information
+Notification Service	Handles application notifications
 
-Customer Features
+Service Communication
 
-* User registration and login.
+* The Angular frontend communicates with the backend through the API Gateway.
+* Eureka provides service registration and discovery.
+* OpenFeign supports communication between relevant backend services.
+* Apache Kafka supports asynchronous event communication.
+* MySQL stores application data.
+* AWS S3 stores product images.
+
+⸻
+
+04. Application Features
+
+A. Customer Module
+
+User Registration and Authentication
+
+* Customer registration and login.
 * JWT-based authentication.
-* Browse and view products.
+* Secure access to protected application functionality.
+* Account password management.
+
+Product Discovery
+
+* Browse available products.
 * View detailed product information.
-* Add and manage products in the shopping cart.
-* Place orders.
-* Make payments using Stripe.
-* View order information.
-* Change account password.
+* Access product images, brands and product variations.
+* Navigate through the product catalogue.
 
-Admin Features
+Shopping Cart
 
-* Admin dashboard.
+* Add products to the shopping cart.
+* Manage cart items and quantities.
+* Maintain cart identification using a cart ID.
+* Review cart information before checkout.
+
+Order Management
+
+* Place customer orders.
+* Track order information and status.
+* Access previous orders.
+* View payment-related order information.
+
+Payment Processing
+
+* Stripe payment integration.
+* Payment checkout workflow.
+* Payment success handling.
+
+B. Administration Module
+
+The application provides a dedicated administrative interface with role-based access.
+
+Dashboard and Management
+
+* Administrative dashboard.
 * Product management.
 * Category management.
 * Brand management.
-* Inventory and stock management.
-* Order management.
+* Inventory management.
+* Customer order management.
 
-Backend Features
+Inventory Operations
 
-* Microservices-based architecture.
-* Service discovery using Netflix Eureka.
-* Centralized request routing using Spring Cloud Gateway.
-* REST API development.
-* Secure authentication and authorization using Spring Security and JWT.
-* Inter-service communication using OpenFeign.
-* Event-driven communication using Apache Kafka.
-* Product image storage using AWS S3.
-* WhatsApp notifications using Twilio.
+* View inventory records.
+* Monitor available product quantities.
+* Identify low-stock and out-of-stock products.
 
-Project Structure
+Order Operations
+
+* View customer orders.
+* Manage order information.
+* Work with defined order lifecycle statuses.
+
+⸻
+
+05. Authentication and Security
+
+Security is implemented using Spring Security and JSON Web Tokens.
+
+Authentication Workflow
+
+1. A user submits registration or login information.
+2. The authentication service validates the request.
+3. Following successful authentication, a JWT is issued.
+4. The frontend stores the authentication token.
+5. Protected API requests include the token.
+6. Backend security filters validate authenticated requests.
+7. Role-based authorization controls access to administrative functionality.
+
+Security Implementation
+
+* JWT-based authentication.
+* Spring Security configuration.
+* Role-based authorization.
+* Protected Angular routes using route guards.
+* Authenticated API communication.
+* Environment-based configuration for sensitive credentials.
+
+⸻
+
+06. Database and File Storage
+
+MySQL
+
+MySQL is used as the primary relational database.
+
+Spring Data JPA and Hibernate handle entity persistence and database operations.
+
+The product domain includes relationships between products, brands, categories, images and product sizes.
+
+AWS S3
+
+Amazon S3 is integrated for product image storage.
+
+The backend supports image uploads through a dedicated product upload API, allowing product images to be stored externally rather than directly in the application database.
+
+⸻
+
+07. Event-Driven Communication
+
+Apache Kafka
+
+Kafka is integrated to support asynchronous communication between relevant backend services.
+
+The application uses the following Kafka configuration during development:
+
+Configuration	Value
+Topic	order-events
+Consumer Group	notification-group
+Bootstrap Server	localhost:9092
+
+This integration supports event-based processing and notification workflows without requiring every operation to execute synchronously.
+
+⸻
+
+08. Payment and Notification Integrations
+
+Stripe Payment Integration
+
+Stripe is integrated into the checkout workflow to support online payment processing.
+
+The application includes payment-related order handling and a payment success workflow.
+
+Twilio WhatsApp Integration
+
+Twilio is integrated to support WhatsApp-based notifications.
+
+This provides an external communication channel for application notification workflows.
+
+⸻
+
+09. Frontend Architecture
+
+The frontend is developed using Angular standalone components.
+
+Application Structure
+
+* Components: Implement individual application screens and interfaces.
+* Services: Centralize API communication and application logic.
+* Routing: Organizes customer and administrative navigation.
+* Route Guards: Protect restricted application routes.
+* Reactive Forms: Handle form input and validation.
+* HttpClient: Communicates with backend REST APIs.
+* RxJS: Manages asynchronous operations and reactive application state.
+
+API Integration
+
+The frontend uses the API Gateway as the central backend entry point.
+
+Main API route prefixes include:
+
+Module	API Route
+Authentication	/api/v1/auth
+Products	/api/v1/product
+
+⸻
+
+10. Order Lifecycle
+
+The application defines the following order statuses:
+
+PENDING · PAYMENT_PENDING · PAID · CANCELLED · SHIPPED · CONFIRMED · DELIVERED
+
+These statuses represent the different stages used in the order management workflow.
+
+⸻
+
+11. Project Screenshots
+
+The following screenshots demonstrate the customer interface, shopping workflow and administrative functionality.
+
+Customer Application
+
+01. Homepage
+
+02. Product Catalogue
+
+03. Product Details
+
+04. User Login
+
+05. Authenticated Homepage
+
+Administration and Shopping Workflow
+
+06. Admin Dashboard
+
+07. Order Management
+
+08. Shopping Cart
+
+09. Stripe Checkout
+
+10. Payment Success
+
+⸻
+
+12. Repository Structure
 
 HARSH-CLOTHING-E-COMMERCE/
 │
 ├── Frontend/
 │   └── harsh-store/
-│       ├── src/
-│       ├── angular.json
-│       ├── package.json
-│       └── ...
 │
 ├── api-gateway/
 ├── auth-nov/
@@ -164,69 +325,54 @@ HARSH-CLOTHING-E-COMMERCE/
 ├── product-service/
 │
 ├── screenshots/
-│   ├── homepage.jpg
-│   ├── products.jpg
-│   ├── product-details.jpg
-│   ├── login.jpg
-│   ├── signed-in-homepage.jpg
-│   ├── admin-dashboard.jpg
-│   ├── admin-orders.jpg
-│   ├── cart.jpg
-│   ├── stripe-checkout-test.jpg
-│   └── payment-success.jpg
 │
 ├── README.md
 └── .gitignore
 
-Local Setup and Installation
+⸻
+
+13. Local Development Setup
 
 Prerequisites
 
-Install the following tools:
+Install the following development tools:
 
-* Java JDK
-* Maven
-* Node.js and npm
-* Angular CLI
-* MySQL
-* Apache Kafka
-* Git
+* Java JDK 17 or compatible configured version.
+* Apache Maven.
+* Node.js and npm.
+* Angular CLI.
+* MySQL.
+* Apache Kafka.
+* Git.
 
-1. Clone the Repository
+Step 1. Clone the Repository
 
 git clone https://github.com/harsh-mishra2/HARSH-CLOTHING-E-COMMERCE.git
 
-2. Configure the Backend
+Step 2. Configure Environment Variables
 
-Configure the required environment variables for database connectivity and external integrations.
+Configure the database and external integration credentials.
 
-Example configuration:
+Example:
 
 DB_URL=your_mysql_database_url
 DB_USERNAME=your_database_username
 DB_PASSWORD=your_database_password
 EUREKA_URL=your_eureka_server_url
 
-Configure AWS S3, Stripe and Twilio credentials where required.
+Configure the required AWS S3, Stripe and Twilio credentials separately.
 
-3. Start Backend Services
+Step 3. Start Backend Infrastructure
 
-Start the services in the appropriate order:
+Start MySQL, Kafka and the Eureka Server.
 
-1. Eureka Server
-2. MySQL and required infrastructure
-3. Authentication Service
-4. Product Service
-5. Cart Service
-6. Inventory Service
-7. Order Service
-8. Payment Service
-9. Notification Service
-10. API Gateway
+Step 4. Start Microservices
 
-Ensure the service configurations and ports are correct before starting each application.
+Start the authentication, product, cart, inventory, order, payment and notification services, followed by the API Gateway.
 
-4. Start the Angular Frontend
+Verify the service configurations and ports before starting each service.
+
+Step 5. Start Angular Frontend
 
 Navigate to the frontend directory:
 
@@ -236,31 +382,58 @@ Install dependencies:
 
 npm install
 
-Start the Angular application:
+Run the application:
 
 ng serve
 
-Open the application:
+Open the application in your browser:
 
 http://localhost:4200
 
-Security
+⸻
 
-* JWT-based authentication and authorization.
-* Protected routes and role-based access control.
-* Sensitive credentials are configured through environment variables.
-* Database passwords, API keys and secret credentials should not be committed to GitHub.
+14. Engineering Highlights
 
-Author
+* Developed a full-stack application using Angular and Java-based backend technologies.
+* Organized backend functionality using a Spring Boot microservices architecture.
+* Implemented centralized request routing and service discovery.
+* Integrated JWT authentication and role-based access control.
+* Developed REST APIs for customer and administrative operations.
+* Integrated AWS S3 for product image storage.
+* Implemented Kafka-based asynchronous communication.
+* Integrated Stripe payment processing and Twilio WhatsApp notifications.
+* Practiced Docker-based containerization and AWS EC2 deployment workflows.
+
+⸻
+
+15. Future Enhancements
+
+Potential improvements for the platform include:
+
+* Automated CI/CD pipelines.
+* Comprehensive unit and integration testing.
+* Enhanced monitoring and centralized logging.
+* Production deployment with container orchestration.
+* Improved API documentation.
+* Additional payment and notification workflows.
+
+⸻
+
+16. Developer Information
 
 Harsh Mishra
+Java Full Stack Developer
 
-* GitHub: harsh-mishra2
-* LinkedIn: Harsh Mishra
+Technical Interests: Java · Spring Boot · Angular · Microservices · REST APIs · MySQL · AWS
+
+* GitHub: https://github.com/harsh-mishra2
+* LinkedIn: https://www.linkedin.com/in/harsh-mishra-0633a7430/
 * Email: harshmishra9077@gmail.com
 
 ⸻
 
-HARSH CLOTHING – Full-Stack E-Commerce Platform
-
-Built using Angular, Java, Spring Boot Microservices and modern cloud technologies.
+<p align="center">
+  <strong>HARSH CLOTHING</strong><br/>
+  Full-Stack E-Commerce Platform<br/>
+  Built with Angular, Java and Spring Boot Microservices.
+</p>
